@@ -1,7 +1,8 @@
 /**
- * WebGL2 wind & ocean-shimmer shader for the COCOXIM hero banner backdrop.
- * Gently sways the tropical palm trees, beach umbrella, and right-side palm frond,
- * while adding a subtle sunlit shimmer to the ocean surf — with zero edge halos.
+ * WebGL2 palm-canopy wind shader for the original COCOXIM hero banner.
+ * Applies a gentle, multi-phase breeze exclusively to the palm tree fronds
+ * on the top-right while keeping all coconut cartons, headline text,
+ * beach umbrella, and sand completely untouched and static.
  */
 export function initHeroBannerCanvas(
   canvas: HTMLCanvasElement | null,
@@ -34,7 +35,6 @@ export function initHeroBannerCanvas(
   uniform sampler2D u_tex;
   uniform float u_time;
 
-  // Smooth box mask helper
   float regionMask(vec2 uv, vec2 minB, vec2 maxB, vec2 feather) {
     vec2 lo = smoothstep(minB, minB + feather, uv);
     vec2 hi = 1.0 - smoothstep(maxB - feather, maxB, uv);
@@ -44,61 +44,30 @@ export function initHeroBannerCanvas(
   void main() {
     vec2 uv = v_uv;
 
-    // 1. Palm trees canopy & trunks (top-right): anchored near right edge (x -> 1.0)
-    float palmZone = regionMask(uv, vec2(0.56, 0.0), vec2(1.05, 0.60), vec2(0.08, 0.08));
-    // Anchor trunk base so right-edge trunks bend smoothly rather than sliding off-screen
-    float anchorX = smoothstep(1.0, 0.72, uv.x);
-    float anchorY = smoothstep(0.56, 0.14, uv.y);
-    float palmWeight = palmZone * (0.28 + 0.72 * anchorX) * (0.35 + 0.65 * anchorY);
+    // Strictly target only the palm canopy on the top-right:
+    // Keep well above the Organic 1000ml cap (starts around uv.y = 0.408, uv.x = 0.72..0.78)
+    // and fade smoothly to zero near the right edge trunks so overall tree shape holds.
+    float upperCanopy = regionMask(uv, vec2(0.58, 0.0), vec2(1.02, 0.395), vec2(0.06, 0.055));
+    float rightCanopy = regionMask(uv, vec2(0.81, 0.0), vec2(1.02, 0.52), vec2(0.05, 0.06));
+    float canopyMask = max(upperCanopy, rightCanopy);
 
-    float breezePrimary = sin(u_time * 0.92 + uv.y * 2.5) * 0.0042;
-    float breezeSecondary = sin(u_time * 1.65 - uv.x * 5.0 + uv.y * 4.0) * 0.0020;
-    float frondFlutter = sin(u_time * 2.75 + uv.x * 22.0 + uv.y * 18.0) * 0.0011;
+    // Explicitly protect the Organic carton cap zone (uv.x: 0.70..0.80, uv.y > 0.385)
+    float capProtect = 1.0 - regionMask(uv, vec2(0.70, 0.37), vec2(0.81, 0.55), vec2(0.03, 0.03));
+    float anchorRight = smoothstep(1.0, 0.76, uv.x);
+    float weight = canopyMask * capProtect * (0.25 + 0.75 * anchorRight);
 
-    vec2 palmOffset = vec2(
-      (breezePrimary + breezeSecondary + frondFlutter) * palmWeight,
-      (sin(u_time * 1.15 + uv.x * 6.0) * 0.0018 + frondFlutter * 0.8) * palmWeight
+    // Multi-layered gentle breeze with staggered phase across different fronds
+    float sway1 = sin(u_time * 0.85 + uv.y * 3.2) * 0.0034;
+    float sway2 = sin(u_time * 1.45 - uv.x * 5.5 + uv.y * 4.5) * 0.0018;
+    float frondTip = sin(u_time * 2.3 + uv.x * 20.0 + uv.y * 16.0) * 0.0009;
+
+    vec2 offset = vec2(
+      (sway1 + sway2 + frondTip) * weight,
+      (sin(u_time * 1.05 + uv.x * 5.0) * 0.0014 + frondTip * 0.65) * weight
     );
 
-    // 2. Small palm frond on far right beside Citrus carton
-    float smallLeafZone = regionMask(uv, vec2(0.88, 0.59), vec2(0.97, 0.84), vec2(0.025, 0.035));
-    float smallLeafAnchor = smoothstep(0.84, 0.62, uv.y);
-    vec2 smallLeafOffset = vec2(
-      sin(u_time * 1.9 + uv.y * 12.0) * 0.0028 * smallLeafZone * smallLeafAnchor,
-      cos(u_time * 1.4 + uv.x * 10.0) * 0.0010 * smallLeafZone * smallLeafAnchor
-    );
-
-    // 3. Left beach umbrella & chair subtle tropical breeze
-    float umbrellaZone = regionMask(uv, vec2(0.01, 0.35), vec2(0.24, 0.66), vec2(0.04, 0.05));
-    float umbrellaTop = smoothstep(0.66, 0.38, uv.y);
-    vec2 umbrellaOffset = vec2(
-      sin(u_time * 1.05 + uv.y * 4.5) * 0.0022 * umbrellaZone * umbrellaTop,
-      cos(u_time * 0.85 + uv.x * 5.0) * 0.0012 * umbrellaZone * umbrellaTop
-    );
-
-    // 4. Gentle ocean wave shimmer along shoreline
-    float oceanZone = regionMask(uv, vec2(0.0, 0.41), vec2(1.0, 0.58), vec2(0.04, 0.04));
-    vec2 oceanOffset = vec2(
-      sin(u_time * 1.2 + uv.y * 42.0 + uv.x * 8.0) * 0.0009 * oceanZone,
-      sin(u_time * 1.5 + uv.x * 16.0) * 0.0005 * oceanZone
-    );
-
-    vec2 finalUv = clamp(
-      uv + palmOffset + smallLeafOffset + umbrellaOffset + oceanOffset,
-      vec2(0.001),
-      vec2(0.999)
-    );
-
-    vec4 col = texture(u_tex, finalUv);
-
-    // Subtle sunlit sparkle shimmer on ocean surf
-    float sparkle = pow(
-      max(0.0, sin(uv.x * 55.0 + u_time * 1.6) * sin(uv.y * 65.0 - u_time * 1.1)),
-      12.0
-    ) * oceanZone * 0.06;
-    col.rgb += vec3(1.0, 0.98, 0.9) * sparkle;
-
-    outColor = col;
+    vec2 sampleUv = clamp(uv + offset, vec2(0.001), vec2(0.999));
+    outColor = texture(u_tex, sampleUv);
   }`;
 
   const compile = (type: number, src: string): WebGLShader | null => {

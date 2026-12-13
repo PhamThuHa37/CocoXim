@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { CAMPAIGN_SLOGAN } from '../data/products';
 import {
   AmbientSnowflakes,
   FrostCorner,
@@ -50,7 +49,7 @@ export function CampaignSection() {
           {/* Right: Campaign Story Prose */}
           <div className="flex flex-col justify-center lg:col-span-6">
             <h2 className="text-balance text-[clamp(1.85rem,3.6vw,2.85rem)] font-extrabold leading-[1.14] tracking-tight text-[#075B37]">
-              {CAMPAIGN_SLOGAN}
+              VỊ NGON XỨ DỪA, AN TÂM TRONG TỪNG LỰA CHỌN
             </h2>
 
             <div className="mt-6 space-y-5 text-[15px] leading-[1.75] text-[#2F4A3B] sm:text-base">

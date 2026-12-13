@@ -15,7 +15,9 @@ export function BuyNowSection() {
           className="text-balance text-[clamp(1.85rem,3.6vw,2.85rem)] font-extrabold leading-tight tracking-tight text-[#FFFDF6]"
           style={{ textShadow: '0 2px 16px rgba(4, 38, 20, 0.55)' }}
         >
-          THƯỞNG THỨC VỊ DỪA – MUA NGAY COCOXIM
+          MỞ NẮP TIỆN LỢI, VỊ NGON TƯƠI MÁT
+          <br />
+          MUA NGAY COCOXIM
         </h2>
         <p
           className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-[#FFFDF6]/95 sm:text-lg"

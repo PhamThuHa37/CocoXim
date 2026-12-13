@@ -1,9 +1,9 @@
-import heroBannerImage from '../assets/images/cocoxim_hero_banner_1797159435340.jpg';
-import benTreGroveImage from '../assets/images/cocoxim_bentre_grove_1797159435988.jpg';
-import organicImage from '../assets/images/cocoxim_organic_ingredient_1797159435746.jpg';
-import pineappleImage from '../assets/images/cocoxim_pineapple_ingredient_1797159436136.jpg';
-import lotusImage from '../assets/images/cocoxim_lotus_ingredient_1797159436176.jpg';
-import kumquatImage from '../assets/images/cocoxim_kumquat_ingredient_1797159436116.jpg';
+import heroBannerImg from '../assets/images/cocoxim_hero_banner_1797159435340.jpg';
+import benTreGroveImg from '../assets/images/cocoxim_bentre_grove_1797159435988.jpg';
+import organicImg from '../assets/images/cocoxim_organic_ingredient_1797159435746.jpg';
+import pineappleImg from '../assets/images/cocoxim_pineapple_ingredient_1797159436136.jpg';
+import lotusImg from '../assets/images/cocoxim_lotus_ingredient_1797159436176.jpg';
+import kumquatImg from '../assets/images/cocoxim_kumquat_ingredient_1797159436116.jpg';
 
 export type VolumeKey = '330ml' | '1000ml';
 
@@ -70,12 +70,12 @@ export const SOCIAL_LINKS = {
 export const CAMPAIGN_SLOGAN = 'ĐẬM VỊ XỨ DỪA, CHỌN COCOXIM';
 
 export const IMAGES = {
-  heroBanner: heroBannerImage,
-  benTreGrove: benTreGroveImage,
-  organic: organicImage,
-  pineapple: pineappleImage,
-  lotus: lotusImage,
-  kumquat: kumquatImage,
+  heroBanner: heroBannerImg,
+  benTreGrove: benTreGroveImg,
+  organic: organicImg,
+  pineapple: pineappleImg,
+  lotus: lotusImg,
+  kumquat: kumquatImg,
 } as const;
 
 export const STANDARD_PRICING: VolumePrice[] = [

@@ -99,10 +99,7 @@ function FlavorCard({
           />
 
           {/* Product Carton */}
-          <div
-            className="animate-gentle-float relative z-10 transition-transform duration-300 ease-out group-hover:-translate-y-1 group-hover:scale-108"
-            style={{ animationDelay: `${index * -0.85}s` }}
-          >
+          <div className="relative z-10 transition-transform duration-300 ease-out group-hover:-translate-y-1 group-hover:scale-108">
             <CocoximPack product={product} size="md" />
           </div>
 

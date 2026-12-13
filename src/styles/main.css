@@ -87,46 +87,8 @@
 }
 
 /* =========================================================
-   Tropical Hero Banner Animations (Asynchronous & Smooth)
+   Tropical Hero Banner Animations
    ========================================================= */
-@keyframes cartonSway1 {
-  0%,
-  100% {
-    transform: translate3d(0px, 0px, 0) rotate(0deg);
-  }
-  33% {
-    transform: translate3d(0px, -7px, 0) rotate(-1.5deg);
-  }
-  68% {
-    transform: translate3d(1px, 3px, 0) rotate(1.1deg);
-  }
-}
-
-@keyframes cartonSway2 {
-  0%,
-  100% {
-    transform: translate3d(0px, 0px, 0) rotate(0deg);
-  }
-  30% {
-    transform: translate3d(-1px, -9px, 0) rotate(1.3deg);
-  }
-  65% {
-    transform: translate3d(1px, 4px, 0) rotate(-1.4deg);
-  }
-}
-
-@keyframes cartonSway3 {
-  0%,
-  100% {
-    transform: translate3d(0px, 0px, 0) rotate(0deg);
-  }
-  38% {
-    transform: translate3d(1px, -6px, 0) rotate(1.7deg);
-  }
-  72% {
-    transform: translate3d(-1px, 3px, 0) rotate(-1.2deg);
-  }
-}
 
 @keyframes sunGlowPulse {
   0%,
@@ -158,18 +120,6 @@
   }
 }
 
-@keyframes sunDiscBreathe {
-  0%,
-  100% {
-    transform: scale(1) rotate(-1.5deg);
-    filter: brightness(1);
-  }
-  50% {
-    transform: scale(1.045) rotate(1.8deg);
-    filter: brightness(1.08);
-  }
-}
-
 @keyframes sunTwinkle {
   0%,
   100% {
@@ -179,25 +129,6 @@
   50% {
     opacity: 0.95;
     transform: scale(1.25);
-  }
-}
-
-@keyframes cloudDrift {
-  0% {
-    transform: translate3d(-26vw, 0, 0);
-  }
-  100% {
-    transform: translate3d(115vw, 0, 0);
-  }
-}
-
-@keyframes palmSnowSway {
-  0%,
-  100% {
-    transform: rotate(0deg) translate3d(0, 0, 0);
-  }
-  50% {
-    transform: rotate(-1.1deg) translate3d(-3px, 2px, 0);
   }
 }
 
@@ -240,21 +171,6 @@
   }
 }
 
-.animate-carton-sway-1 {
-  animation: cartonSway1 5.3s ease-in-out infinite;
-  transform-origin: center 75%;
-}
-
-.animate-carton-sway-2 {
-  animation: cartonSway2 6.7s ease-in-out -1.8s infinite;
-  transform-origin: center 78%;
-}
-
-.animate-carton-sway-3 {
-  animation: cartonSway3 4.8s ease-in-out -3.1s infinite;
-  transform-origin: center 75%;
-}
-
 .animate-sun-glow-pulse {
   animation: sunGlowPulse 4.6s ease-in-out infinite;
 }
@@ -267,28 +183,8 @@
   animation: sunRaysCounter 48s linear infinite;
 }
 
-.animate-sun-disc {
-  animation: sunDiscBreathe 5.4s ease-in-out infinite;
-}
-
 .animate-sun-twinkle {
   animation: sunTwinkle 3.1s ease-in-out infinite;
-}
-
-.animate-cloud-drift-slow {
-  animation: cloudDrift 76s linear infinite;
-}
-
-.animate-cloud-drift-med {
-  animation: cloudDrift 58s linear infinite;
-}
-
-.animate-cloud-drift-fast {
-  animation: cloudDrift 44s linear infinite;
-}
-
-.animate-palm-snow-sway {
-  animation: palmSnowSway 6.2s ease-in-out infinite;
 }
 
 .animate-bulb-twinkle {
@@ -571,18 +467,10 @@
   .animate-hero-rise-delay-2,
   .animate-gentle-float,
   .animate-modal-in,
-  .animate-carton-sway-1,
-  .animate-carton-sway-2,
-  .animate-carton-sway-3,
   .animate-sun-glow-pulse,
   .animate-sun-rays-spin,
   .animate-sun-rays-counter,
-  .animate-sun-disc,
   .animate-sun-twinkle,
-  .animate-cloud-drift-slow,
-  .animate-cloud-drift-med,
-  .animate-cloud-drift-fast,
-  .animate-palm-snow-sway,
   .animate-bulb-twinkle,
   .animate-ambient-snowflake,
   .animate-splash-droplet,
