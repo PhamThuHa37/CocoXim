@@ -155,11 +155,7 @@ export function HeroSection({ onExplore }: HeroSectionProps) {
         {/* Layer 1: WebGL2 Animated Backdrop (Sky, Ocean Shimmer, Swaying Palms, Beach Chair) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 origin-center will-change-transform"
-          style={{
-            transform:
-              'translate3d(calc(var(--px) * -6px), calc(var(--py) * -4px), 0) scale(1.032)',
-          }}
+          className="pointer-events-none absolute inset-0"
         >
           {/* Fallback static backdrop underneath WebGL canvas */}
           <img
@@ -306,7 +302,7 @@ export function HeroSection({ onExplore }: HeroSectionProps) {
           onInteract={() => triggerSplash(93.5, 46, '%', 8, 34)}
         />
 
-        {/* Layer 5: Floating & Swaying Coconut Water Cartons (with Condensation + Hover/Click Splash) */}
+        {/* Layer 5: Carton cutouts stay aligned with their silhouettes in the backdrop */}
         {/* 5a. Lotus Seed 330ml */}
         <div
           aria-hidden="true"
@@ -315,21 +311,19 @@ export function HeroSection({ onExplore }: HeroSectionProps) {
             e.stopPropagation();
             triggerSplash(59, 60, '%', 12, 54);
           }}
-          className="group/carton absolute z-10 cursor-pointer will-change-transform"
+          className="absolute z-10 cursor-pointer"
           style={{
             left: '53.333%',
             top: '46.667%',
             width: '11.333%',
             height: '32.296%',
-            transform:
-              'translate3d(calc(var(--px) * 11px), calc(var(--py) * 7px), 0)',
           }}
         >
-          <div className="animate-carton-sway-1 relative h-full w-full">
+          <div className="relative h-full w-full">
             <img
               src="/assets/hero-layers/carton-lotus.png"
               alt=""
-              className="h-full w-full select-none object-contain drop-shadow-[0_12px_18px_rgba(61,44,24,0.16)] transition-transform duration-300 group-hover/carton:scale-[1.03]"
+              className="h-full w-full select-none object-contain"
             />
             <CondensationOverlay
               density="subtle"
@@ -346,21 +340,19 @@ export function HeroSection({ onExplore }: HeroSectionProps) {
             e.stopPropagation();
             triggerSplash(73.5, 62, '%', 14, 62);
           }}
-          className="group/carton absolute z-10 cursor-pointer will-change-transform"
+          className="absolute z-10 cursor-pointer"
           style={{
             left: '66.250%',
             top: '40.815%',
             width: '14.958%',
             height: '48.889%',
-            transform:
-              'translate3d(calc(var(--px) * 16px), calc(var(--py) * 10px), 0)',
           }}
         >
-          <div className="animate-carton-sway-2 relative h-full w-full">
+          <div className="relative h-full w-full">
             <img
               src="/assets/hero-layers/carton-organic.png"
               alt=""
-              className="h-full w-full select-none object-contain drop-shadow-[0_16px_24px_rgba(32,52,32,0.18)] transition-transform duration-300 group-hover/carton:scale-[1.03]"
+              className="h-full w-full select-none object-contain"
             />
             <CondensationOverlay className="inset-x-[16%] inset-y-[16%]" />
           </div>
@@ -374,21 +366,19 @@ export function HeroSection({ onExplore }: HeroSectionProps) {
             e.stopPropagation();
             triggerSplash(87, 65, '%', 12, 54);
           }}
-          className="group/carton absolute z-10 cursor-pointer will-change-transform"
+          className="absolute z-10 cursor-pointer"
           style={{
             left: '81.500%',
             top: '51.556%',
             width: '11.542%',
             height: '29.704%',
-            transform:
-              'translate3d(calc(var(--px) * 13px), calc(var(--py) * 8px), 0)',
           }}
         >
-          <div className="animate-carton-sway-3 relative h-full w-full">
+          <div className="relative h-full w-full">
             <img
               src="/assets/hero-layers/carton-citrus.png"
               alt=""
-              className="h-full w-full select-none object-contain drop-shadow-[0_12px_18px_rgba(61,44,24,0.16)] transition-transform duration-300 group-hover/carton:scale-[1.03]"
+              className="h-full w-full select-none object-contain"
             />
             <CondensationOverlay
               density="subtle"
@@ -400,20 +390,18 @@ export function HeroSection({ onExplore }: HeroSectionProps) {
         {/* Layer 5d: Silky Coconut Water Pouring Stream into the Open Half Coconut */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute z-20 will-change-transform"
+          className="pointer-events-none absolute z-20"
           style={{
             left: '58.4%',
             top: '68.6%',
             width: '12.5%',
             height: '22%',
-            transform:
-              'translate3d(calc(var(--px) * 17px), calc(var(--py) * 10px), 0)',
           }}
         >
           <CoconutPouringStream className="h-full w-full" />
         </div>
 
-        {/* Layer 6: Foreground Coconuts & Kumquats (high parallax depth + hover bounce/spin) */}
+        {/* Layer 6: Foreground Coconuts & Kumquats */}
         <div
           aria-hidden="true"
           onMouseEnter={() => triggerSplash(68, 84, '%', 10, 48)}
@@ -421,33 +409,29 @@ export function HeroSection({ onExplore }: HeroSectionProps) {
             e.stopPropagation();
             triggerSplash(68, 84, '%', 12, 56);
           }}
-          className="group/coco absolute z-20 cursor-pointer will-change-transform"
+          className="absolute z-20 cursor-pointer"
           style={{
             left: '59.375%',
             top: '74.074%',
             width: '18.208%',
             height: '19.556%',
-            transform:
-              'translate3d(calc(var(--px) * 20px), calc(var(--py) * 12px), 0)',
           }}
         >
           <img
             src="/assets/hero-layers/coconuts-fg.png"
             alt=""
-            className="h-full w-full select-none object-contain transition-transform duration-300 ease-out group-hover/coco:-translate-y-1.5 group-hover/coco:rotate-2 group-hover/coco:scale-[1.04]"
+            className="h-full w-full select-none object-contain"
           />
         </div>
 
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute z-20 will-change-transform"
+          className="pointer-events-none absolute z-20"
           style={{
             left: '87.125%',
             top: '76.519%',
             width: '4.625%',
             height: '5.037%',
-            transform:
-              'translate3d(calc(var(--px) * 18px), calc(var(--py) * 11px), 0)',
           }}
         >
           <img
